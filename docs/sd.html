@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>³S₁–³D₁ lab</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start}
+.pick fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pick legend{font-size:13px;color:var(--muted);padding:0;margin-bottom:4px;width:100%}
+.ph{min-height:250px}.po{min-height:250px}#poles{min-height:300px}#deut{min-height:300px}
+.kfig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+@media(max-width:900px){.kfig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.kfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kfig div{border-top:3px solid var(--rule);padding-top:6px}
+.kfig div.s{border-color:var(--s)}.kfig div.d{border-color:var(--d)}.kfig div.m{border-color:var(--mix)}
+.kfig small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.kfig b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+h2.sec{font-size:22px;margin:26px 0 10px}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="index.html">SUSY inversion · NN scattering</a>
+  <a class="l" href="index.html">Home</a>
+  <a class="l" href="sd.html" aria-current="page">³S₁–³D₁ lab</a>
+  <a class="l" href="textbook.html">Textbook</a>
+  <a class="l" href="method.html">Method &amp; data</a>
+</div></nav>
+
+<main><section class="band"><div class="wrap">
+  <h1>³S₁–³D₁: the deuteron channels rebuilt from S-matrix poles</h1>
+  <p class="lede">Each solution below is an exactly solvable coupled-channel potential: two single-channel Darboux chains fix the eigenphases, and a few eigenphase-preserving (EPP) steps add the mixing ε₁ without moving them. Choose a solution; all panels follow, and hovering one plot moves the cursor in its row.</p>
+
+  <div class="pick" id="pick"></div>
+  <div class="kfig" id="kfig"></div>
+  <p class="note" id="kfigNote"></p>
+
+  <h2 class="sec">Phase shifts (Blatt–Biedenharn eigenphases)</h2>
+  <div id="phLegend"></div>
+  <div class="grid3">
+    <div class="panel"><h3>δ(³S₁)</h3><div class="ph" id="ph1"></div></div>
+    <div class="panel"><h3>δ(³D₁)</h3><div class="ph" id="ph2"></div></div>
+    <div class="panel"><h3>ε₁</h3><div class="ph" id="ph3"></div></div>
+  </div>
+
+  <h2 class="sec">Potentials</h2>
+  <div id="poLegend"></div>
+  <div class="grid3">
+    <div class="panel"><h3>V₁₁ (³S₁)</h3><div class="po" id="po1"></div></div>
+    <div class="panel"><h3>V₂₂ (³D₁), centrifugal 6/r² removed</h3><div class="po" id="po2"></div></div>
+    <div class="panel"><h3>V₁₂ (tensor coupling)</h3><div class="po" id="po3"></div></div>
+  </div>
+  <p class="note">The diagonal potentials before mixing keep their singular cores ν(ν+1)/r²; after the EPP steps the core is no longer diagonal near r = 0, which is why V₁₂ is large inside 0.5 fm.</p>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel">
+      <h3>S-matrix poles of the two uncoupled channels</h3>
+      <p class="sub">Each pole sits at k = iκ. Filled: exponential function (bound state for κ &gt; 0); open: regular function (redundant pole). Symmetric-log scale.</p>
+      <div id="poles"></div>
+      <div class="scroll" id="eppTable"></div>
+    </div>
+    <div class="panel">
+      <h3>Deuteron wave function</h3>
+      <p class="sub">Normalised so that ∫(u² + w²) dr = 1.</p>
+      <div id="dLegend"></div>
+      <div id="deut"></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Parameters and checks</h2>
+  <div class="scroll"><table class="t" id="ptab"></table></div>
+  <p class="note">Free parameters: in each channel the l threshold conditions and the fixed binding energy remove one pole each, and each EPP step adds two (E_R, E_I). The Reid93 parametrization of this sector uses 9. “Numerical vs formula” is the largest difference between the phases from solving the coupled Schrödinger equation with the potential and the closed pole formulas, over 1–350 MeV.</p>
+</div></section></main>
+
+<footer><div class="wrap">
+  Phase shifts from <a href="https://nn-online.org">NN-OnLine</a>: PWA93, Stoks et al., Phys. Rev. C 48, 792 (1993); Reid93, NijmI and NijmII, Stoks et al., Phys. Rev. C 49, 2950 (1994). PRL 2011 solution: Pupasov, Samsonov, Sparenberg, Baye, Phys. Rev. Lett. 106, 152301 (2011).
+</div></footer>
+
+<script src="vendor/d3.min.js"></script>
+<script type="module" src="js/sd.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>SUSY inversion of NN scattering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.6fr);gap:22px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+#kplane{min-height:470px;touch-action:none}
+#phase,#pot{min-height:228px}#wave{min-height:250px}
+.pole{cursor:ns-resize}.pole:focus{outline:none}.pole:focus-visible .ring{stroke:var(--ink);stroke-width:2}
+.status{min-height:1.6em}
+.kctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.kctl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="index.html">SUSY inversion · NN scattering</a>
+  <a class="l" href="index.html" aria-current="page">Home</a>
+  <a class="l" href="sd.html">³S₁–³D₁ lab</a>
+  <a class="l" href="textbook.html">Textbook</a>
+  <a class="l" href="method.html">Method &amp; data</a>
+</div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+  <h1>Each pole of the S matrix shapes the potential</h1>
+  <p class="lede">Drag the poles along the imaginary axis of the complex momentum plane. The phase shift, the potential and the scattering wave are recomputed in your browser from the exact supersymmetric (Darboux) formulas.</p>
+
+  <div class="hero">
+    <div class="panel">
+      <h3>Complex k plane</h3>
+      <p class="sub">Poles at k = iκ. Drag a pole; click to select it, then use ↑ ↓ or Delete.</p>
+      <div id="kplane" role="application" aria-label="Complex k plane with draggable S-matrix poles"></div>
+      <div id="klegend"></div>
+      <div class="controls" style="margin-top:8px">
+        <select id="preset" aria-label="Preset">
+          <option value="deut">Deuteron ³S₁ (PRL 2011)</option>
+          <option value="barg">Bargmann potential, one bound state</option>
+          <option value="virt">Virtual state (¹S₀-like)</option>
+          <option value="core">Pure repulsive core, ν = 1</option>
+          <option value="free">Free particle</option>
+        </select>
+      </div>
+      <div class="controls" style="margin-top:8px">
+        <button id="addR" title="Pole in the upper half plane that is not a bound state">+ redundant pole</button>
+        <button id="addB">+ bound state</button>
+        <button id="addL">+ lower-half pole</button>
+        <button id="del">Remove selected</button>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Phase shift δ(k)</h3>
+        <p class="sub" id="phaseSub">Line: pole formula. Small dots: numerical solution of the Schrödinger equation. Click to choose k for the wave below.</p>
+        <div id="phaseLegend"></div>
+        <div id="phase"></div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Potential V(r)</h3>
+        <p class="sub">V = −2 (ln W)″, with W the Wronskian of the transformation functions.</p>
+        <div id="potLegend"></div>
+        <div id="pot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:22px">
+    <div class="panel">
+      <h3>Scattering wave at the chosen energy</h3>
+      <div class="kctl"><label for="kslider">k</label><input id="kslider" type="range" min="0.05" max="2.2" step="0.01" value="0.6"><output id="kout"></output></div>
+      <div id="waveLegend"></div>
+      <div id="wave"></div>
+    </div>
+    <div class="panel">
+      <h3>What the poles fix</h3>
+      <div class="readout" id="readout"></div>
+      <p class="status" id="status" role="status"></p>
+      <div class="prose note">
+        <p>For a pole at \(k=i\kappa\) the S matrix gains a factor \(\dfrac{i\kappa+k}{i\kappa-k}\), so
+        \(\delta(k)=n_b\pi-\sum_m\arctan(k/\kappa_m)\). A bound state uses the growing function \(e^{\kappa r}\),
+        a pole with \(\kappa&lt;0\) uses \(e^{\kappa r}\), and every other upper-half-plane pole uses the regular
+        \(\sinh\kappa r\). The core \(\nu(\nu+1)/r^2\) has \(\nu=\#\text{regular}-\#\text{exponential}\), and the generalized Levinson theorem reads
+        \(\delta(0)-\delta(\infty)=\pi\,(n_b+\nu/2)\).</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where to go next</h2>
+  <div class="cards3">
+    <a class="card" href="sd.html"><span class="chip">dashboard</span><h3>³S₁–³D₁ lab</h3><p>The coupled deuteron channels: phase shifts, mixing parameter, potentials against Reid93, poles and the deuteron wave function, for the PRL 2011 solution and the new fits.</p></a>
+    <a class="card" href="textbook.html"><span class="chip">in preparation</span><h3>Textbook</h3><p>Seven short chapters, from the square well to two coupled channels, each built around one interactive figure.</p></a>
+    <a class="card" href="method.html"><span class="chip">reference</span><h3>Method &amp; data</h3><p>Formulas, sign conventions, accuracy checks, the code, and the phase-shift data with the references they require.</p></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Phase-shift data: <a href="https://nn-online.org">NN-OnLine</a> (PWA93: Stoks et al., Phys. Rev. C 48, 792 (1993)). Method: A. M. Pupasov, B. F. Samsonov, J.-M. Sparenberg, D. Baye, Phys. Rev. Lett. 106, 152301 (2011). See <a href="method.html">Method &amp; data</a>.
+</div></footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})}catch(e){}}</script>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

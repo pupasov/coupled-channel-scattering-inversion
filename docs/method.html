@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method and data</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0}.toc a{text-decoration:none}
+section h2{margin-top:0}ol.refs li{margin-bottom:6px}</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="index.html">SUSY inversion · NN scattering</a>
+  <a class="l" href="index.html">Home</a>
+  <a class="l" href="sd.html">³S₁–³D₁ lab</a>
+  <a class="l" href="textbook.html">Textbook</a>
+  <a class="l" href="method.html" aria-current="page">Method &amp; data</a>
+</div></nav>
+<main>
+<section class="band"><div class="wrap prose">
+  <h1>Method, conventions and data</h1>
+  <p class="lede">The potentials on this site are built in two stages: single-channel Darboux chains fix the eigenphases from fitted S-matrix poles, then eigenphase-preserving transformations add the coupling.</p>
+  <div class="toc"><a href="#single">Single channel</a><a href="#coupled">Coupled channels</a><a href="#count">Parameter count</a><a href="#checks">Checks</a><a href="#data">Data and citation</a><a href="#refs">References</a></div>
+</div></section>
+
+<section class="band" id="single"><div class="wrap prose">
+  <h2>Single channel: poles to potential</h2>
+  <p>Units are fm and fm⁻¹, \(E=k^2\) in fm⁻², and \(V[\text{fm}^{-2}] = (2\mu/\hbar^2)\,V[\text{MeV}]\) with Nijmegen n–p masses. The S matrix of partial wave \(l\) is taken as a rational function of \(k\),</p>
+  <div class="eq">\[S_l(k)=\prod_{m=1}^{M}\frac{i\kappa_m+k}{i\kappa_m-k},\qquad \delta_l(k)=-\sum_{m}\arctan\frac{k}{\kappa_m}\pmod\pi .\]</div>
+  <p>Each pole \(k=i\kappa_m\) gives one transformation function at \(E=-\kappa_m^2\): a pole with \(\operatorname{Re}\kappa&lt;0\) and a bound-state pole use the exponential (Jost-type) solution, every other pole uses the regular solution. The potential is the Crum–Krein formula</p>
+  <div class="eq">\[V(r)=\frac{l(l+1)}{r^2}-2\,\frac{d^2}{dr^2}\ln W(r),\]</div>
+  <p>where \(W\) is the Wronskian of the \(M\) functions. Near the origin \(V\approx\nu(\nu+1)/r^2\) with \(\nu=l+\#\text{regular}-\#\text{exponential}\), and the phase satisfies the generalized Levinson theorem \(n_+-n_-=(\nu-l)+2n_b\). For \(l&gt;0\) the threshold behaviour \(\delta\propto k^{2l+1}\) requires \(\sum_m\kappa_m^{-(2j-1)}=0\) for \(j=1,\dots,l\); violating it leaves a \(1/r^3\) tail. Complex poles enter as conjugate pairs. \(W\) is evaluated exactly as a sum of exponentials in extended precision.</p>
+</div></section>
+
+<section class="band" id="coupled"><div class="wrap prose">
+  <h2>Coupled channels: eigenphase-preserving steps</h2>
+  <p>With uncoupled potentials \(V_0=\operatorname{diag}(V_l,V_{l+2})\), a second-order transformation at complex energy \(E=E_R+iE_I\) gives</p>
+  <div class="eq">\[V_2=V_0-2W_2',\qquad W_2=-E_I\,\{\operatorname{Im}[U'U^{-1}]\}^{-1},\]</div>
+  <p>followed by the compensating rotation by \(\alpha=\arctan(E_I/E_R)\). The eigenphases are unchanged and the mixing parameter becomes</p>
+  <div class="eq">\[\bar\varepsilon(k)=\sum_j\Bigl[\arctan\frac{E_{Ij}}{E_{Rj}-k^2}-\alpha_j\Bigr].\]</div>
+  <p>The S matrix is \(S=R(\varepsilon)\,\operatorname{diag}(e^{2i\delta_1},e^{2i\delta_2})\,R^T(\varepsilon)\), the Blatt–Biedenharn (eigenphase) convention, which is the “Eigen” output of NN-OnLine. Unequal cores are allowed; they leave a non-diagonal singular core at the origin.</p>
+</div></section>
+
+<section class="band" id="count"><div class="wrap prose">
+  <h2>Counting free parameters</h2>
+  <p>\(N_\text{free}=(M_l-l-n_\text{fixed})+(M_{l+2}-l-2)+2P\): the threshold conditions remove \(l\) poles per channel, a fixed binding energy removes one more, and each of the \(P\) EPP steps adds \(E_R\) and \(E_I\). The PRL 2011 solution has \(4+3+2P\) = 9, 11 or 13 parameters; the Reid93 parametrization of this sector uses 9.</p>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap prose">
+  <h2>Checks</h2>
+  <p>Every potential is checked by solving the coupled Schrödinger equation (renormalized matrix Numerov) and comparing the eigenphases and ε with the closed formulas over 1–350 MeV; the largest differences are listed in the <a href="sd.html">lab</a> and stay below 0.015°. The same solver reproduces the NN-OnLine Reid93 phases from the Reid93 potential to about 0.001°. On the home page the browser repeats this check live with its own Numerov solver.</p>
+</div></section>
+
+<section class="band" id="data"><div class="wrap prose">
+  <h2>Data and how to cite</h2>
+  <p>Phase shifts are taken from <a href="https://nn-online.org">NN-OnLine</a> (https://nn-online.org), at the 84 laboratory energies 1–350 MeV. Following its conditions of use, please cite the analyses and potentials whose numbers you use:</p>
+  <ul>
+    <li><b>PWA93:</b> V. G. J. Stoks, R. A. M. Klomp, M. C. M. Rentmeester, J. J. de Swart, Phys. Rev. C 48, 792 (1993).</li>
+    <li><b>Reid93, NijmI, NijmII:</b> V. G. J. Stoks, R. A. M. Klomp, C. P. F. Terheggen, J. J. de Swart, Phys. Rev. C 49, 2950 (1994).</li>
+  </ul>
+  <p>The Reid93 potential plotted for comparison is evaluated from a Python port of the NN-OnLine C routine (rreid93.c, v1.1). The exported numbers behind every plot are in <a href="data/sd.json">data/sd.json</a>.</p>
+</div></section>
+
+<section class="band" id="refs"><div class="wrap prose">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>A. Pupasov, B. F. Samsonov, J.-M. Sparenberg, D. Baye, “Reconstructing the nucleon-nucleon potential by a new coupled-channel inversion method”, Phys. Rev. Lett. 106, 152301 (2011).</li>
+    <li>B. Midya, J. Evrard, S. Abramowicz, O. L. Ramírez Suárez, J.-M. Sparenberg, “Supersymmetric inversion of effective-range expansions”, arXiv:1501.04011.</li>
+    <li>Q. Bozet, J.-M. Sparenberg, “Unified Wronskian formulation of inverse scattering with supersymmetric quantum mechanics”, arXiv:2508.19022.</li>
+  </ol>
+</div></section>
+</main>
+<footer><div class="wrap">Site and code: A. Pupasov (Federal University of Juiz de Fora).</div></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})}catch(e){}}</script>
+</body>
+</html>

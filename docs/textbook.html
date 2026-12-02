@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textbook</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+ol.ch{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;max-width:860px;counter-reset:c}
+ol.ch li{counter-increment:c;display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:4px 14px;padding:14px 16px;background:var(--panel);border-radius:10px}
+ol.ch li::before{content:counter(c);font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1;color:var(--s);grid-row:span 2}
+ol.ch h3{margin:0}ol.ch p{margin:0;color:var(--ink2)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="index.html">SUSY inversion · NN scattering</a>
+  <a class="l" href="index.html">Home</a>
+  <a class="l" href="sd.html">³S₁–³D₁ lab</a>
+  <a class="l" href="textbook.html" aria-current="page">Textbook</a>
+  <a class="l" href="method.html">Method &amp; data</a>
+</div></nav>
+<main><section class="band"><div class="wrap">
+  <h1>Textbook: scattering through its poles</h1>
+  <p class="lede">Seven short chapters, each built around one figure you can move. They are being written; the pole explorer on the <a href="index.html">home page</a> already covers the core of chapters 2 and 3.</p>
+  <ol class="ch">
+    <li><h3>Basics of scattering</h3><p>Square well and Yukawa potential with sliders; phase shift, S matrix, the asymptotic wave sin(kr − lπ/2 + δ); Levinson's theorem.</p></li>
+    <li><h3>Poles of the S matrix</h3><p>Bound, virtual, resonant and redundant poles; move a pole and watch δ(k), the cross section and the wave; a resonance turns into a Breit–Wigner shape.</p></li>
+    <li><h3>The first Darboux transformation</h3><p>From V = 0 to a Bargmann potential; regular and Jost functions; how the core ν changes; the generalized Levinson theorem.</p></li>
+    <li><h3>Phase-equivalent potentials</h3><p>A family with a slider for the asymptotic normalization: the phase stays, the potential moves. Adding and removing a bound state; a shallow potential with core ν + 2 versus a deep one with a forbidden state.</p></li>
+    <li><h3>Higher l and threshold conditions</h3><p>Break Σκ⁻⁽²ʲ⁻¹⁾ = 0 and the potential grows a 1/r³ tail while the phase becomes linear in k.</p></li>
+    <li><h3>Effective-range function and Padé fits</h3><p>Complex poles; a pair close to the real axis makes the potential oscillate.</p></li>
+    <li><h3>Two coupled channels</h3><p>Eigenphases and mixing; an EPP step with sliders for E_R and E_I changes ε(k) while the eigenphases stay fixed; the compensating rotation; the deuteron η.</p></li>
+  </ol>
+</div></section></main>
+<footer><div class="wrap">Phase-shift data from <a href="https://nn-online.org">NN-OnLine</a>; see <a href="method.html#data">Method &amp; data</a> for the references.</div></footer>
+</body>
+</html>
