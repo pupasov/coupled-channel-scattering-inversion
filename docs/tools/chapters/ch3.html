@@ -1,0 +1,40 @@
+TITLE: The Darboux transformation
+LEDE: One solution of the Schrödinger equation is enough to build a new potential and all its solutions. Chain two such steps and V = 0 becomes a potential with a bound state.
+<div class="prose">
+  <p>Take a potential \(V_0\) and any solution \(u\) of \(-u''+V_0u=\varepsilon u\) without zeros at \(r&gt;0\), at a factorization energy \(\varepsilon\) below the continuum. The first-order operator</p>
+  <div class="eq">\[L=-\frac{d}{dr}+\frac{u'}{u}\]</div>
+  <p>maps every solution \(\psi_0\) of \(V_0\) at energy \(E\) onto a solution \(\psi_1=L\psi_0\) of the new potential</p>
+  <div class="eq">\[V_1=V_0-2\,\frac{d^2}{dr^2}\ln u .\]</div>
+  <p>The two Hamiltonians are supersymmetric partners: \(H_1L=LH_0\). Their spectra coincide, except possibly at \(\varepsilon\), where \(V_1\) gains the bound state \(1/u\) if it is normalisable. Iterating gives the Crum–Krein formula \(V_M=V_0-2(\ln W)''\) with the Wronskian \(W\) of the \(M\) functions, which is how every potential on this site is built.</p>
+  <p>Which function we pick fixes the effect on the S matrix: each step multiplies \(S\) by \((i\kappa+k)/(i\kappa-k)\), \(\varepsilon=-\kappa^2\). A <b>regular</b> function (\(\sinh\kappa r\) here) adds a pole and raises the core index \(\nu\) by one, so \(V\to\nu(\nu+1)/r^2\) at the origin. An <b>exponential</b> function \(e^{\kappa r}\) lowers \(\nu\) by one; for \(\kappa&gt;0\) it creates a bound state, for \(\kappa&lt;0\) a pole in the lower half plane.</p>
+</div>
+
+<div class="lab">
+  <div class="ctl">
+    <div class="panel"><h3>The chain</h3><p class="sub">V₀ = 0 → step 1 with u₁ = sinh κ₁r → step 2 with an exponential solution of V₁.</p></div>
+    <div class="row"><label for="k1">κ₁ (regular)</label><input id="k1" type="range" min="0.2" max="3" step="0.01" value="1.2"><output id="k1o"></output></div>
+    <div><span class="note">Step 2</span><br><span class="seg">
+      <button data-mode="bound" aria-pressed="true">bound state, κ₂ &gt; 0</button>
+      <button data-mode="virt" aria-pressed="false">lower-half pole, κ₂ &lt; 0</button>
+      <button data-mode="none" aria-pressed="false">none</button></span></div>
+    <div class="row" id="k2row"><label for="k2">|κ₂|</label><input id="k2" type="range" min="0.05" max="2.5" step="0.01" value="0.5"><output id="k2o"></output></div>
+    <label class="chk"><input type="checkbox" id="allow"> Allow singular potentials</label>
+    <p class="note" id="hint" role="status"></p><p class="status" id="status"></p>
+    <div class="readout" id="out"></div>
+    <div class="panel"><h3>Transformation functions</h3><div id="lF"></div><div id="pF" class="fig-s"></div></div>
+  </div>
+  <div>
+    <div class="panel"><h3>Potentials</h3><div id="lV"></div><div id="pV" class="fig-m"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>Phase shifts</h3><div id="lD"></div><div id="pD" class="fig-m"></div></div>
+  </div>
+</div>
+
+<div class="try"><h3>Try this</h3><ul>
+  <li>Step 1 alone gives \(V_1=2\kappa_1^2/\sinh^2\kappa_1r\): a repulsive core \(2/r^2\) and \(\delta_1=-\arctan(k/\kappa_1)\), which goes to −90° at high energy. The core index is \(\nu=1\).</li>
+  <li>Step 2 with a bound state removes the core again (\(\nu=0\)) and gives a regular well with one bound state, the Bargmann potential. Its phase starts at 180°, as Levinson’s theorem demands.</li>
+  <li>Push κ₂ up towards κ₁: the well deepens and narrows. At κ₂ = κ₁ the function u₂ would vanish somewhere and V₂ would be singular; the slider stops there.</li>
+  <li>Choose a lower-half pole: no bound state, and the phase changes sign at low energy, like a repulsive system.</li>
+</ul></div>
+<div class="prose">
+  <p>The generalized Levinson theorem keeps the books for any chain: with \(n_\pm\) the numbers of poles above and below the real axis, \(n_+-n_-=(\nu-l)+2n_b\). Each regular function adds one to \(\nu\), each exponential one subtracts one.</p>
+</div>

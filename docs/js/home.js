@@ -1,5 +1,6 @@
 import * as S from './susy.js';
 import { LinePlot, link, legend } from './plot.js';
+import { drawBound } from './bound.js';
 const d3 = window.d3;
 const DEG = 180 / Math.PI;
 
@@ -10,7 +11,9 @@ const PRESETS = {
   core: [[1.2, 'R']],
   free: []
 };
-let poles = [], sel = -1, kSel = 0.6, data = null;
+let poles = [], sel = -1, kSel = 0.6, data = null, hint = '', blockedAt = null;
+const allowEl = document.getElementById('allowSing');
+const allow = () => allowEl.checked;
 const R = S.grid(0.01, 30);
 const KD = d3.range(0.005, 2.2001, 0.005);
 const KN = d3.range(0.1, 2.2001, 0.1);
@@ -51,6 +54,8 @@ function drawPlane() {
   svg.append('line').attr('x1', cx).attr('x2', Math.min(W - 4, kx(2.2))).attr('y1', ky(0)).attr('y2', ky(0))
     .style('stroke', 'var(--ink)').style('stroke-width', 3);
   svg.append('circle').attr('cx', kx(kSel)).attr('cy', ky(0)).attr('r', 4.5).style('fill', 'var(--mix)');
+  if (blockedAt != null && Math.abs(blockedAt) < KMAX) svg.append('line').attr('x1', cx - 12).attr('x2', cx + 12)
+    .attr('y1', ky(blockedAt)).attr('y2', ky(blockedAt)).style('stroke', 'var(--warn)').style('stroke-width', 2.5);
   for (const t of d3.range(-3, 3.01, 1)) {
     if (!t) continue;
     svg.append('line').attr('x1', cx - 4).attr('x2', cx + 4).attr('y1', ky(t)).attr('y2', ky(t)).style('stroke', 'var(--ink2)');
@@ -90,22 +95,58 @@ function startDrag(ev, i) {
   node.setPointerCapture?.(ev.pointerId);
   const move = e => {
     const pt = d3.pointer(e, node);
-    poles[i].kappa = clampK(poles[i], ky.invert(pt[1]));
+    tryMove(i, clampK(poles[i], ky.invert(pt[1])));
     update(true);
   };
-  const up = () => { node.removeEventListener('pointermove', move); node.removeEventListener('pointerup', up); update(false); };
+  const up = () => { blockedAt = null; node.removeEventListener('pointermove', move); node.removeEventListener('pointerup', up); update(false); };
   node.addEventListener('pointermove', move); node.addEventListener('pointerup', up);
   update(true);
 }
 function keyMove(ev, i) {
   const step = ev.shiftKey ? 0.1 : 0.01;
-  if (ev.key === 'ArrowUp') poles[i].kappa = clampK(poles[i], poles[i].kappa + step);
-  else if (ev.key === 'ArrowDown') poles[i].kappa = clampK(poles[i], poles[i].kappa - step);
+  if (ev.key === 'ArrowUp') tryMove(i, clampK(poles[i], poles[i].kappa + step));
+  else if (ev.key === 'ArrowDown') tryMove(i, clampK(poles[i], poles[i].kappa - step));
   else if (ev.key === 'Delete' || ev.key === 'Backspace') { removeSel(); return; }
   else return;
   ev.preventDefault(); sel = i; update(false); focusSel();
 }
-function removeSel() { if (sel >= 0) { poles.splice(sel, 1); sel = -1; update(false); } }
+function removeSel() {
+  if (sel < 0) return;
+  const rest = poles.filter((_, j) => j !== sel);
+  if (!allow() && !S.regularity(rest).ok) {
+    hint = S.coreNu(rest) < 0 ? 'Removing this pole would make ν negative. Remove a bound state or lower-half pole first, or allow singular potentials.'
+      : 'Without this pole the Wronskian would have a node. Move the other poles first, or allow singular potentials.';
+    return update(false);
+  }
+  poles = rest; sel = -1; update(false);
+}
+// Move pole i to kappa v. In the regular-only mode the pole stops at the last
+// position where the potential is still regular for r > 0.
+function tryMove(i, v) {
+  const old = poles[i].kappa;
+  poles[i].kappa = v; blockedAt = null;
+  if (allow() || v === old) return;
+  if (S.regularity(poles).ok) { hint = ''; return; }
+  poles[i].kappa = old;
+  if (!S.regularity(poles).ok) { poles[i].kappa = v; return; }   // already singular: let the user move out
+  let a = old, b = v;                                                  // a regular, b singular
+  for (let it = 0; it < 14; it++) { const c = (a + b) / 2; poles[i].kappa = c; if (S.regularity(poles).ok) a = c; else b = c; }
+  poles[i].kappa = +a.toFixed(4); blockedAt = b;
+  hint = `Stopped at κ = ${a.toFixed(3)}: beyond κ ≈ ${b.toFixed(3)} the Wronskian gets a node and the potential becomes singular at finite r.`;
+}
+function addPole(list) {     // list of alternatives, each an array of poles to add
+  if (allow()) { const add = list[0]; poles.push(...add.map(p => ({ ...p }))); sel = poles.length - 1; hint = ''; return update(false); }
+  for (const add of list) {
+    const cand = [...poles, ...add.map(p => ({ ...p }))];
+    if (S.regularity(cand).ok) {
+      poles = cand; sel = poles.length - 1;
+      hint = add.length > 1 ? 'A redundant pole was added too: alone, a bound state would make ν negative.' : '';
+      return update(false);
+    }
+  }
+  hint = 'No position for this pole keeps the potential regular. Allow singular potentials to place it anyway.';
+  update(false);
+}
 
 // ---------- plots
 const phasePlot = new LinePlot(document.getElementById('phase'), {
@@ -113,6 +154,7 @@ const phasePlot = new LinePlot(document.getElementById('phase'), {
   onClick: x => setK(x) });
 const potPlot = new LinePlot(document.getElementById('pot'), {
   x: { label: 'r (fm)', name: 'r', domain: [0, 5] }, y: { label: 'V (MeV)', unit: 'MeV' } });
+const boundPlot = new LinePlot(document.getElementById('bound'), { x: { label: 'r (fm)', name: 'r', domain: [0, 12] }, y: { label: 'u_b (fm⁻¹ᐟ²)' } });
 const wavePlot = new LinePlot(document.getElementById('wave'), {
   x: { label: 'r (fm)', name: 'r', domain: [0, 12] }, y: { label: 'u(r)', domain: [-1.6, 1.6] } });
 
@@ -151,6 +193,7 @@ function compute(fast) {
   const ph = KD.map(k => (S.phase(k, poles) + nbs * Math.PI) * DEG);
   const P = S.potential(poles, R);
   const valid = nuv >= 0 && P.nodes === 0;
+  potPlot.setMarkers(P.nodes && nuv >= 0 ? P.nodeR.filter(x => x < 5).map(x => ({ x, color: 'var(--warn)' })) : []);
   const series = [{ name: 'pole formula', color: 'var(--s)', x: KD, y: ph, width: 2.2 }];
   if (data && document.getElementById('preset').value === 'deut') {
     series.unshift({ name: '³S₁ PWA93 (NN-OnLine)', color: 'var(--data)', x: data.k, y: data.d1, dots: true, r: 2.4 });
@@ -190,6 +233,8 @@ function compute(fast) {
     }
   }
   wavePlot.set(ws);
+  if (!fast) drawBound(boundPlot, document.getElementById('boundLegend'), document.getElementById('boundNote'), R, P.V,
+    valid ? poles.filter(p => p.type === 'J' && p.kappa > 0).map(p => ({ kappa: p.kappa })) : [], 0, nuv);
   document.getElementById('kout').textContent = `${kSel.toFixed(2)} fm⁻¹ · T_lab ≈ ${(2 * kSel * kSel / S.TWO_MU).toFixed(1)} MeV`;
 
   // readouts
@@ -204,18 +249,33 @@ function compute(fast) {
     ['poles', poles.length, `${poles.filter(p => p.type === 'R').length} regular, ${poles.filter(p => p.type === 'J').length} exponential`]];
   document.getElementById('readout').innerHTML = cells.map(([a, b, c]) => `<div><small>${a}</small><b>${b}</b><small>${c}</small></div>`).join('');
   const st = document.getElementById('status');
+  const hintHtml = hint ? `<br><span class="note">${hint}</span>` : '';
   if (nuv < 0) st.innerHTML = '<span class="warn">ν &lt; 0:</span> the regular solution would not vanish at r = 0, so these poles do not describe an S-wave potential. Add a redundant pole or remove an exponential one.';
-  else if (P.nodes) st.innerHTML = '<span class="warn">The Wronskian has a node:</span> the potential is singular at finite r. Move the poles apart, or change their order on the axis.';
+  else if (P.nodes) st.innerHTML = `<span class="warn">Singular potential:</span> the Wronskian vanishes at r ≈ ${P.nodeR.map(x => x.toFixed(2)).join(', ')} fm (red lines), where V has a double pole +2/(r − r₀)². The phase formula still holds formally, but no regular potential has these poles.`;
   else st.textContent = poles.length ? 'Regular for r > 0; the numerical phase agrees with the pole formula.' : 'No poles: V = 0 and δ = 0.';
+  if (hintHtml) st.innerHTML += hintHtml;
 }
 
 function loadPreset(name) {
+  hint = '';
   poles = PRESETS[name].map(([kappa, type]) => ({ kappa, type })); sel = -1; update(false);
 }
 document.getElementById('preset').addEventListener('change', e => loadPreset(e.target.value));
-document.getElementById('addR').addEventListener('click', () => { poles.push({ kappa: 1.0, type: 'R' }); sel = poles.length - 1; update(false); });
-document.getElementById('addB').addEventListener('click', () => { poles.push({ kappa: 0.3, type: 'J' }); sel = poles.length - 1; update(false); });
-document.getElementById('addL').addEventListener('click', () => { poles.push({ kappa: -0.6, type: 'J' }); sel = poles.length - 1; update(false); });
+const KS = [1.0, 1.4, 0.7, 2.0, 0.5, 2.6, 0.35, 3.0, 0.2, 0.12, 0.06];
+document.getElementById('addR').addEventListener('click', () => addPole(KS.map(k => [{ kappa: k, type: 'R' }])));
+document.getElementById('addB').addEventListener('click', () => {
+  const kb = [0.3, 0.2, 0.45, 0.12, 0.6, 0.8, 0.06];
+  const single = kb.map(k => [{ kappa: k, type: 'J' }]);
+  const pair = kb.flatMap(k => KS.filter(x => x > k + 0.05).map(x => [{ kappa: x, type: 'R' }, { kappa: k, type: 'J' }]));
+  addPole(S.coreNu([...poles, { type: 'J' }]) >= 0 ? [...single, ...pair] : pair);
+});
+document.getElementById('addL').addEventListener('click', () => {
+  const kl = [-0.6, -0.3, -1.0, -1.5, -0.15, -2.2];
+  const single = kl.map(k => [{ kappa: k, type: 'J' }]);
+  const pair = kl.flatMap(k => KS.map(x => [{ kappa: x, type: 'R' }, { kappa: k, type: 'J' }]));
+  addPole(S.coreNu([...poles, { type: 'J' }]) >= 0 ? [...single, ...pair] : pair);
+});
+allowEl.addEventListener('change', () => { hint = ''; update(false); });
 document.getElementById('del').addEventListener('click', removeSel);
 new ResizeObserver(() => drawPlane()).observe(kp);
 link([phasePlot]);

@@ -1,0 +1,46 @@
+TITLE: Two coupled channels
+LEDE: The deuteron channels ³S₁ and ³D₁ are coupled by the tensor force. An eigenphase-preserving transformation switches the coupling on without touching the eigenphases; here it runs live on the PRL 2011 potentials.
+<div class="prose">
+  <p>With two channels the S matrix is a symmetric unitary 2×2 matrix. In the Blatt–Biedenharn parametrization</p>
+  <div class="eq">\[S=R(\varepsilon)\begin{pmatrix}e^{2i\delta_1}&amp;0\\0&amp;e^{2i\delta_2}\end{pmatrix}R^{T}(\varepsilon),\qquad R(\varepsilon)=\begin{pmatrix}\cos\varepsilon&amp;-\sin\varepsilon\\ \sin\varepsilon&amp;\cos\varepsilon\end{pmatrix},\]</div>
+  <p>with eigenphases \(\delta_1,\delta_2\) and mixing parameter \(\varepsilon\). The inversion separates them. First, two single-channel Darboux chains (chapters 3–5) give a diagonal potential \(V_0\) with the right eigenphases; here they are the five-pole ³S₁ and ³D₁ solutions of PRL 2011. Then a second-order transformation at a complex energy \(E=E_R+iE_I\) and its conjugate,</p>
+  <div class="eq">\[V_2=V_0-2W',\qquad W=-E_I\,\bigl\{\operatorname{Im}[U'U^{-1}]\bigr\}^{-1},\]</div>
+  <p>built from a 2×2 matrix solution \(U\) of \(V_0\) at energy \(E\), followed by a constant rotation by \(\alpha=\arctan(E_I/E_R)\), leaves both eigenphases exactly as they were and creates the mixing</p>
+  <div class="eq">\[\bar\varepsilon(k)=\sum_j\Bigl[\arctan\frac{E_{Ij}}{E_{Rj}-k^2}-\alpha_j\Bigr].\]</div>
+  <p>The page does everything numerically, as the Python code does: complex matrix Numerov for \(U\), the Riccati equation for \(W'\), and a real coupled-channel Numerov at 11 energies to check the result.</p>
+</div>
+
+<div class="lab">
+  <div class="ctl">
+    <div class="seg"><button data-p="1">PRL Table I, P = 1</button><button data-p="2">P = 2</button></div>
+    <div class="panel"><h3>Step 1</h3><p class="sub" id="e1o"></p></div>
+    <div class="row"><label for="s1">log₁₀(−E_R)</label><input id="s1" type="range" min="-2.5" max="0.7" step="0.005"><output></output></div>
+    <div class="row"><label for="ei1">E_I (fm⁻²)</label><input id="ei1" type="range" min="-0.03" max="0.03" step="0.0001"><output></output></div>
+    <label class="chk"><input type="checkbox" id="two"> Second EPP step</label>
+    <div id="step2" class="ctl">
+      <p class="sub" id="e2o"></p>
+      <div class="row"><label for="s2">log₁₀(−E_R)</label><input id="s2" type="range" min="-1.5" max="1" step="0.005"><output></output></div>
+      <div class="row"><label for="ei2">E_I (fm⁻²)</label><input id="ei2" type="range" min="-0.2" max="0.2" step="0.0005"><output></output></div>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <div class="readout" id="out"></div>
+  </div>
+  <div>
+    <div class="panel"><h3>Mixing parameter ε₁</h3><div id="lE"></div><div id="pE" class="fig-m"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>Eigenphases: unchanged by construction</h3><div id="lP"></div><div id="pP" class="fig-s"></div></div>
+  </div>
+</div>
+<h2 style="font-size:22px;margin-top:22px">The coupled potential</h2>
+<div id="lV"></div>
+<div class="grid3">
+  <div class="panel"><h3>V₁₁ (³S₁)</h3><div id="p11" class="fig-s"></div></div>
+  <div class="panel"><h3>V₂₂ − 6/r² (³D₁)</h3><div id="p22" class="fig-s"></div></div>
+  <div class="panel"><h3>V₁₂ (tensor)</h3><div id="p12" class="fig-s"></div></div>
+</div>
+
+<div class="try"><h3>Try this</h3><ul>
+  <li>Move E_I towards 0: the coupling V₁₂ and ε₁ vanish together, and V returns to the dashed diagonal potentials.</li>
+  <li>Change E_R: it sets the energy scale where ε₁ rises. The low-energy slope of ε₁ fixes the asymptotic D/S ratio η of the deuteron.</li>
+  <li>The black dots never leave the curves: the eigenphases stay put while the mixing changes, to about 0.01°.</li>
+  <li>Add the second step (P = 2) to bend ε₁ at higher energies; the rms deviation from Reid93 drops. With three steps (in the <a href="sd.html#prl-P3">lab</a>) the PRL solution reaches 0.48°.</li>
+</ul></div>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Effective-range function and complex poles</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="index.html">SUSY inversion · NN scattering</a>
+  <a class="l" href="index.html">Home</a>
+  <a class="l" href="sd.html">³S₁–³D₁ lab</a>
+  <a class="l" href="textbook.html" aria-current="page">Textbook</a>
+  <a class="l" href="method.html">Method &amp; data</a>
+</div></nav>
+<main><section class="band"><div class="wrap">
+  <div class="ch-head"><span class="ch-num">Chapter 6</span><a href="textbook.html" class="note">all chapters</a></div>
+  <h1>Effective-range function and complex poles</h1>
+  <p class="lede">At low energy the phase shift is summarized by two numbers, the scattering length and the effective range. Fitting the effective-range function with a rational form gives the poles, sometimes complex ones, and complex poles close to the real axis make the potential oscillate.</p>
+<div class="prose">
+  <p>For \(l=0\) the effective-range function \(K(k^2)=k\cot\delta\) is analytic in \(k^2\) near threshold:</p>
+  <div class="eq">\[K(k^2)=-\frac1a+\frac{r_e}{2}k^2+\dots\]</div>
+  <p>For the pole parametrization, \(\delta\approx-k\sum_m\kappa_m^{-1}\) at small \(k\), so \(a=\sum_m\kappa_m^{-1}\). For the n–p singlet a virtual pole at \(\kappa=-0.040\ \text{fm}^{-1}\) and one redundant pole give \(a\approx-23.7\) fm; for the triplet, the deuteron pole \(\kappa=0.232\ \text{fm}^{-1}\) gives most of \(a\approx5.4\) fm.</p>
+  <p>Midya, Evrard, Abramowicz, Ramírez Suárez and Sparenberg proposed to fit \(K\) by a Padé form \(P_M(k^2)/Q_N(k^2)\). The S-matrix poles are then the roots of \(P(-\kappa^2)-(-1)^{l+1}\kappa^{2l+1}Q(-\kappa^2)\), and some of them come out complex. A complex pair is legitimate, but its distance from the real \(k\) axis matters: a pole at \(k=b-i|a|\) contributes to the potential a tail \(\propto e^{-2|a|r}\cos 2br\). When \(|a|\) is small the potential oscillates far out, which is unphysical for the NN force. Such a pair is also a narrow resonance, visible as a jump of the phase, and the NN S and D waves have none; in our NN fits such solutions (|Re κ| &lt; 0.15 fm⁻¹) are rejected.</p>
+</div>
+
+<div class="lab">
+  <div>
+    <div class="panel"><h3>Complex k plane</h3><p class="sub">Drag the complex pair towards the real axis.</p><div id="plane" class="fig-l"></div><div id="planeLegend"></div></div>
+    <div class="controls" style="margin-top:8px">
+      <select id="preset" aria-label="Preset">
+        <option value="near">Singlet + complex pair near the axis</option><option value="far">Singlet + complex pair far from the axis</option>
+        <option value="singlet">n–p singlet, two poles</option><option value="triplet">n–p triplet (deuteron), two poles</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="allow"> Allow singular potentials</label>
+    </div>
+    <div class="controls" style="margin-top:8px"><button id="addC">+ complex pair</button><button id="addR">+ redundant</button><button id="del">Remove selected</button></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="readout" id="out"></div>
+    <div class="panel" style="margin-top:12px"><h3>Bound states</h3><p class="sub" id="nB"></p><div id="lB"></div><div id="pB" class="fig-s"></div></div>
+  </div>
+  <div>
+    <div class="panel"><h3>Effective-range function</h3><div id="lK"></div><div id="pK" class="fig-s"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>Potential</h3><div id="lV"></div><div id="pV" class="fig-m"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>The tail, magnified (r &gt; 2 fm)</h3><div id="pZ" class="fig-s"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>Phase shift</h3><div id="lD"></div><div id="pD" class="fig-s"></div></div>
+  </div>
+</div>
+
+<div class="try"><h3>Try this</h3><ul>
+  <li>Choose “n–p singlet” and drag the virtual pole: a passes through ±∞ when the pole crosses k = 0.</li>
+  <li>In “complex pair near the axis”, compare the potential with the “far from the axis” preset: the closer the pair is to the real axis, the longer the oscillating tail.</li>
+  <li>The effective-range expansion (dashed) follows K only at small k²; the poles describe the whole curve.</li>
+</ul></div>
+
+  <div class="chnav"><a href="ch5.html">← 5. Higher partial waves and threshold conditions</a><a href="ch7.html">7. Two coupled channels →</a></div>
+</div></section></main>
+<footer><div class="wrap">Textbook of the site “SUSY inversion of NN scattering”. Data references: <a href="method.html#data">Method &amp; data</a>.</div></footer>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})}catch(e){}}</script>
+<script type="module" src="js/ch6.js"></script>
+</body>
+</html>

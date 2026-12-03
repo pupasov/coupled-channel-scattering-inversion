@@ -40,7 +40,7 @@ nav.top a.l[aria-current]{color:var(--ink);border-color:var(--ink)}
 @media(max-width:980px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--ink2);margin:0 0 4px}
-.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .legend i{display:inline-block;width:18px;height:0;border-top:2px solid currentColor}
 .legend i.dash{border-top-style:dashed}.legend i.dot{width:7px;height:7px;border:0;border-radius:50%;background:currentColor}
 .legend i.thin{border-top-width:1px}
@@ -76,3 +76,21 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--muted);f
 .eq{overflow-x:auto;padding:4px 0}
 .chip{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--panel);font-size:13px;color:var(--ink2)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* textbook chapters */
+.ch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ch-num{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:var(--s)}
+.lab{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.5fr);gap:20px 24px;align-items:start;margin-top:14px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:10px}
+.ctl .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.ctl .row output{font-variant-numeric:tabular-nums;text-align:right;font-size:14px;line-height:1.3}
+.ctl label{font-size:15px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.try{background:var(--panel);border-radius:10px;padding:12px 18px;margin:18px 0}
+.try h3{margin:0 0 4px;font-size:16px;font-family:inherit}
+.try ul{margin:4px 0;padding-left:20px}
+.chnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chnav a{text-decoration:none}
+.fig-s{min-height:220px}.fig-m{min-height:270px}.fig-l{min-height:400px}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
+.chk input{width:18px;height:18px}

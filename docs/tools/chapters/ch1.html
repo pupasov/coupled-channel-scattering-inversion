@@ -1,0 +1,41 @@
+TITLE: Basics of scattering
+LEDE: A short-range potential leaves one trace far away: a shift of the phase of the outgoing wave. Change the well and watch how that shift, the wave and the number of bound states respond.
+<div class="prose">
+  <p>For a central potential each partial wave \(l\) obeys the radial equation</p>
+  <div class="eq">\[-u''(r)+\Bigl[\frac{2\mu}{\hbar^2}V(r)+\frac{l(l+1)}{r^2}\Bigr]u(r)=k^2u(r),\qquad u(0)=0 .\]</div>
+  <p>Beyond the range of \(V\) the solution is a combination of free waves, and only one number survives from the interaction:</p>
+  <div class="eq">\[u(r)\;\longrightarrow\;\hat\jmath_l(kr)\cos\delta_l+\hat n_l(kr)\sin\delta_l\;\sim\;\sin\!\bigl(kr-l\pi/2+\delta_l\bigr).\]</div>
+  <p>Here \(\hat\jmath_l\), \(\hat n_l\) are Riccati–Bessel functions. The S matrix of the partial wave is \(S_l=e^{2i\delta_l}\), and the partial cross section is \(\sigma_l=4\pi(2l+1)\sin^2\delta_l/k^2\). The figure solves the radial equation by the Numerov method for every \(k\) and reads off \(\delta_l\). Units are those of the neutron–proton system: \(2\mu/\hbar^2=0.0241\ \text{MeV}^{-1}\text{fm}^{-2}\).</p>
+</div>
+
+<div class="lab">
+  <div class="ctl">
+    <div><span class="note">Shape</span><br><span class="seg">
+      <button data-shape="well" aria-pressed="true">Square well</button>
+      <button data-shape="yukawa" aria-pressed="false">Yukawa</button>
+      <button data-shape="gauss" aria-pressed="false">Gaussian</button></span></div>
+    <div><span class="note">Partial wave l</span><br><span class="seg">
+      <button data-l="0" aria-pressed="true">0</button><button data-l="1" aria-pressed="false">1</button>
+      <button data-l="2" aria-pressed="false">2</button><button data-l="3" aria-pressed="false">3</button></span></div>
+    <div class="row"><label for="V0">depth V₀</label><input id="V0" type="range" min="-150" max="300" step="1" value="40"><output id="V0o"></output></div>
+    <div class="row"><label for="a">range a</label><input id="a" type="range" min="0.5" max="3" step="0.05" value="2"><output id="ao"></output></div>
+    <div class="row"><label for="k">momentum k</label><input id="k" type="range" min="0.02" max="3" step="0.01" value="0.5"><output id="ko"></output></div>
+    <div class="readout" id="out"></div>
+    <div class="panel"><h3>Potential</h3><div id="lV"></div><div id="pV" class="fig-s"></div></div>
+    <div class="panel"><h3>Bound states</h3><p class="sub" id="nB"></p><div id="lB"></div><div id="pB" class="fig-s"></div></div>
+  </div>
+  <div>
+    <div class="panel"><h3>Phase shift δ(k)</h3><p class="sub">Click the curve to choose k. Continuous in k, with δ(∞) = 0.</p><div id="pD" class="fig-m"></div></div>
+    <div class="panel" style="margin-top:14px"><h3>Radial wave at the chosen k</h3><div id="lU"></div><div id="pU" class="fig-m"></div></div>
+  </div>
+</div>
+
+<div class="try"><h3>Try this</h3><ul>
+  <li>Deepen the square well slowly at l = 0. Each time δ(0) jumps by 180°, a new bound state has appeared: this is <b>Levinson’s theorem</b>, \(\delta_l(0)-\delta_l(\infty)=n_b\pi\).</li>
+  <li>Just before a new bound state appears, the scattering length becomes huge and negative; just after, huge and positive. The neutron–proton singlet (a ≈ −23.7 fm) sits just before the threshold.</li>
+  <li>Make V₀ negative (a barrier): the phase turns negative and the wave is pushed out.</li>
+  <li>Switch to l = 1, 2, 3: at low k the centrifugal barrier keeps the wave away, and \(\delta_l\) grows like \(k^{2l+1}\).</li>
+</ul></div>
+<div class="prose">
+  <p>Levinson’s theorem counts bound states from scattering data alone. The rest of this textbook turns the logic around: starting from the S matrix, where its poles carry the bound states, we build the potential.</p>
+</div>

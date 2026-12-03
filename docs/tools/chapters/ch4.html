@@ -1,0 +1,32 @@
+TITLE: Phase-equivalent potentials
+LEDE: When a bound state exists, the phase shift does not fix the potential. One extra number per bound state, its asymptotic normalization, selects a member of a whole family with identical scattering.
+<div class="prose">
+  <p>Replace the bound-state function \(e^{\kappa_b r}\) of chapter 3 by any solution at the same energy,</p>
+  <div class="eq">\[u_\beta(r)=e^{\kappa_b r}+\beta\,e^{-\kappa_b r}.\]</div>
+  <p>At large \(r\) the first term dominates, so the S matrix, and hence the phase shift and the binding energy, are the same for every \(\beta\). The potential is not: \(\beta\) changes the asymptotic normalization constant (ANC) of the bound state, \(u_b(r)\to C_b\,e^{-\kappa_b r}\). This is the familiar statement of inverse scattering theory: the phase shift, the bound-state energies and their normalization constants together determine the potential, and the first two alone do not.</p>
+  <p>Two limits are instructive. As \(\beta\to-1\), \(u_\beta\to2\sinh\kappa_b r\) is regular: the bound state is squeezed into the origin and disappears, and the core index jumps from \(\nu\) to \(\nu+2\). The phase is unchanged modulo π, so a deep potential with a bound state and a shallow potential with a stronger core can describe the same scattering. As \(\beta\to+\infty\), the bound state spreads outward and its ANC grows without bound.</p>
+</div>
+
+<div class="lab">
+  <div class="ctl">
+    <div class="row"><label for="s">ln(1 + β)</label><input id="s" type="range" min="-9" max="6" step="0.02" value="0"><output id="bo"></output></div>
+    <div class="seg"><button data-s="-9">β → −1</button><button data-s="0">β = 0</button><button data-s="3">β = 19</button></div>
+    <div class="row"><label for="k1">redundant κ₁</label><input id="k1" type="range" min="0.4" max="3" step="0.01" value="1.2"><output id="k1o"></output></div>
+    <div class="row"><label for="kb">bound κ_b</label><input id="kb" type="range" min="0.1" max="2.5" step="0.01" value="0.5"><output id="kbo"></output></div>
+    <div class="readout" id="out"></div>
+    <div class="panel"><h3>Bound-state wave function</h3><div id="lB"></div><div id="pB" class="fig-s"></div></div>
+  </div>
+  <div>
+    <div class="panel"><h3>Potentials of the family</h3><div id="lV"></div><div id="pV" class="fig-m"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>Phase shift: one curve for all of them</h3><div id="lD"></div><div id="pD" class="fig-m"></div></div>
+  </div>
+</div>
+
+<div class="try"><h3>Try this</h3><ul>
+  <li>Move the slider over its whole range. The numerical phase (black dots) never leaves the curve, while the potential changes from a narrow deep hole to a broad shallow well.</li>
+  <li>Watch the bound state: a small ANC means a compact state near the origin, a large ANC a state that leaks far out. The n–p data fix the deuteron ANC through the asymptotic D/S ratio and the effective range.</li>
+  <li>Press β → −1. The well collapses into the origin; the orange dashed potential, with core 6/r² and no bound state at all, has the same phase modulo 180° (orange dots).</li>
+</ul></div>
+<div class="prose">
+  <p>This trade-off is a real modelling choice in nuclear physics. Deep potentials with additional, Pauli-forbidden bound states, such as the Moscow NN potential, and shallow potentials with repulsive cores can be exactly phase equivalent. In the <a href="sd.html">³S₁–³D₁ lab</a> the D wave uses a core \(\nu=3\) instead of a deep forbidden state.</p>
+</div>

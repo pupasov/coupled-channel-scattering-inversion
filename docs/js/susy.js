@@ -54,7 +54,7 @@ export function potential(poles, r) {
   const nu = coreNu(poles);
   const n = r.length;
   const V = new Float64Array(n), W = new Float64Array(n), ok = new Uint8Array(n);
-  if (!poles.length) return { V, W, nu, rc: 0, nodes: 0 };
+  if (!poles.length) return { V, W, nu, rc: 0, nodes: 0, nodeR: [] };
   const T = wronskianTerms(poles);
   const Amax = Math.max(...T.map(t => t.A));
   for (let i = 0; i < n; i++) {
@@ -76,9 +76,9 @@ export function potential(poles, r) {
     const shift = V[ic] - cc / r[ic] ** 2;
     for (let i = 0; i < ic; i++) V[i] = cc / r[i] ** 2 + shift;
   }
-  let nodes = 0;
-  for (let i = Math.max(ic, 1); i < n; i++) if (W[i] * W[i - 1] < 0) nodes++;
-  return { V, W, nu, rc: ic < n ? r[ic] : r[n - 1], nodes };
+  const nodeR = [];
+  for (let i = Math.max(ic, 1); i < n; i++) if (W[i] * W[i - 1] < 0) nodeR.push(r[i - 1] - W[i - 1] * (r[i] - r[i - 1]) / (W[i] - W[i - 1]));
+  return { V, W, nu, rc: ic < n ? r[ic] : r[n - 1], nodes: nodeR.length, nodeR };
 }
 
 // Regular solution at energy k^2 by Numerov, u ~ r^{nu+1} at the origin;
@@ -112,3 +112,12 @@ export function grid(h, rmax) {
 
 export const wrapPi = d => d - Math.PI * Math.floor(d / Math.PI);           // [0, pi)
 export const wrapHalf = d => d - Math.PI * Math.round(d / Math.PI);         // (-pi/2, pi/2]
+
+// Is the potential of these poles regular for r > 0?  (core nu >= 0 and W without nodes)
+const RCHK = grid(0.02, 40);
+export function regularity(poles) {
+  const nu = coreNu(poles);
+  if (nu < 0) return { ok: false, why: 'nu', nu };
+  const P = potential(poles, RCHK);
+  return { ok: P.nodes === 0, why: P.nodes ? 'node' : '', nu, nodeR: P.nodeR };
+}

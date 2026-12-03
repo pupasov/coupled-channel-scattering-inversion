@@ -1,0 +1,43 @@
+TITLE: Higher partial waves and threshold conditions
+LEDE: For l ≥ 1 the poles cannot be placed freely. If they break l simple sum rules, the potential grows a long 1/r³ tail and the phase loses its k^{2l+1} threshold law.
+<div class="prose">
+  <p>For a potential of finite range the phase shift of partial wave \(l\) starts as \(\delta_l\propto k^{2l+1}\). With \(\delta=-\sum_m\arctan(k/\kappa_m)\) (no bound states), expanding in \(k\) gives</p>
+  <div class="eq">\[\delta_l(k)=-k\sum_m\kappa_m^{-1}+\frac{k^3}{3}\sum_m\kappa_m^{-3}-\dots,\]</div>
+  <p>so the first \(l\) odd powers must cancel:</p>
+  <div class="eq">\[\sum_m\kappa_m^{-(2j-1)}=0,\qquad j=1,\dots,l .\]</div>
+  <p>These are the <b>threshold conditions</b>. They fix \(l\) of the poles once the others are chosen, so they are not free parameters. What happens if they are violated? The Darboux construction still gives a potential, but with a tail \(\propto r^{-3}\) at large \(r\): the potential is no longer short-range, and a \(1/r^3\) tail is exactly what makes \(\delta\propto k\) at threshold. The threshold law is therefore not automatic; it is a property of the short range, and in the pole parametrization it has to be imposed.</p>
+  <p>For \(l\ge1\) the transformation functions are the modified Riccati–Hankel functions, e.g. \(e^{\kappa r}(1-1/\kappa r)\) for \(l=1\), and the regular combinations of them; the potential is \(l(l+1)/r^2-2(\ln W)''\).</p>
+</div>
+
+<div class="lab">
+  <div>
+    <div class="panel"><h3>Complex k plane</h3><p class="sub">Dashed grey poles are fixed by the threshold conditions; drag the others.</p>
+      <div id="plane" class="fig-l"></div><div id="planeLegend"></div></div>
+    <div class="controls" style="margin-top:8px">
+      <span class="seg"><button data-l="1" aria-pressed="true">l = 1</button><button data-l="2" aria-pressed="false">l = 2</button></span>
+      <label class="chk"><input type="checkbox" id="impose" checked> Impose threshold conditions</label>
+      <label class="chk"><input type="checkbox" id="allow"> Allow singular potentials</label>
+    </div>
+    <div class="controls" style="margin-top:8px"><button id="addR">+ redundant</button><button id="addV">+ lower-half</button><button id="del">Remove selected</button></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="readout" id="out"></div>
+  </div>
+  <div>
+    <div class="grid2">
+      <div class="panel"><h3>Tail of the potential</h3><div id="lT"></div><div id="pT" class="fig-s"></div></div>
+      <div class="panel"><h3>Threshold behaviour</h3><div id="lK"></div><div id="pK" class="fig-s"></div></div>
+    </div>
+    <div class="panel" style="margin-top:12px"><h3>Potential without the centrifugal term</h3><div id="lV"></div><div id="pV" class="fig-s"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>Phase shift</h3><div id="lD"></div><div id="pD" class="fig-s"></div></div>
+  </div>
+</div>
+
+<div class="try"><h3>Try this</h3><ul>
+  <li>With the conditions imposed, drag any free pole: the fixed pole follows, the tail falls off exponentially and the low-k slope stays at 2l + 1.</li>
+  <li>Untick “Impose threshold conditions”. The fixed pole disappears, Σκ⁻¹ ≠ 0, a straight 1/r³ line appears in the tail plot, and the phase becomes linear in k.</li>
+  <li>With the conditions released, the numerical phase (computed with the potential cut at 30 fm) drifts away from the pole formula at low k: the long tail matters there.</li>
+  <li>At l = 2 the two fixed poles can merge and become a complex pair.</li>
+</ul></div>
+<div class="prose">
+  <p>In the NN fits of the <a href="sd.html">lab</a>, these conditions remove \(l\) poles per channel from the count of free parameters: two in ³D₁, three in ³F₂, and so on.</p>
+</div>

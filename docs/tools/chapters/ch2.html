@@ -1,0 +1,53 @@
+TITLE: Poles of the S matrix
+LEDE: The S matrix, continued to complex momentum, is fixed by its poles. Where a pole sits decides what it does: a bound state, a virtual state, a resonance, or nothing visible at all.
+<div class="prose">
+  <p>Continue \(S_l(k)\) into the complex \(k\) plane. For the exactly solvable potentials of this site it is a rational function,</p>
+  <div class="eq">\[S(k)=\prod_m\frac{i\kappa_m+k}{i\kappa_m-k},\qquad\text{pole at }k=i\kappa_m ,\]</div>
+  <p>and \(|S|=1\) on the real axis, as unitarity requires. The poles come in four kinds:</p>
+  <ul>
+    <li><b>Bound state</b>: \(k=i\kappa\), \(\kappa&gt;0\); energy \(E=-\hbar^2\kappa^2/2\mu\), wave function \(\propto e^{-\kappa r}\).</li>
+    <li><b>Virtual state</b>: \(\kappa&lt;0\), on the negative imaginary axis. It is not normalisable, but a pole close to \(k=0\) makes the low-energy cross section large (the n–p singlet has one at \(\kappa\approx-0.04\ \text{fm}^{-1}\)).</li>
+    <li><b>Resonance</b>: a pair \(k=\pm b-i|a|\) in the lower half plane. With \(E_r=b^2-a^2\) and \(\Gamma=4|a|b\) (in units \(\hbar^2/2\mu\)), near \(E_r\) the cross section takes the Breit–Wigner form
+      \[\sigma(E)\approx\frac{4\pi}{k^2}\,\frac{\Gamma^2/4}{(E-E_r)^2+\Gamma^2/4}.\]</li>
+    <li><b>Redundant pole</b>: \(\kappa&gt;0\) but no bound state. It changes the phase, not the spectrum, and it shows up in the potential as a repulsive core.</li>
+  </ul>
+  <p>The figure builds the potential that has exactly these poles (chapter 3 shows how) and checks the phase by solving the Schrödinger equation.</p>
+</div>
+
+<div class="lab">
+  <div>
+    <div class="panel"><h3>Complex k plane</h3><p class="sub">Drag a pole. A resonance pair moves in two dimensions; the mirror pole follows.</p>
+      <div id="plane" class="fig-l"></div><div id="planeLegend"></div></div>
+    <div class="controls" style="margin-top:8px">
+      <select id="preset" aria-label="Preset">
+        <option value="res">One resonance</option><option value="two">Two resonances</option>
+        <option value="bound">Bound state</option><option value="virt">Virtual state</option><option value="red">Redundant pole only</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="allow"> Allow singular potentials</label>
+    </div>
+    <div class="controls" style="margin-top:8px">
+      <button id="addRes">+ resonance</button><button id="addB">+ bound</button><button id="addV">+ virtual</button><button id="addR">+ redundant</button><button id="del">Remove selected</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <div class="scroll"><table class="t"><thead><tr><th>pole</th><th>where</th></tr></thead><tbody id="poleList"></tbody></table></div>
+    <div class="panel" style="margin-top:12px"><h3>Bound states</h3><p class="sub" id="nB"></p><div id="lB"></div><div id="pB" class="fig-s"></div></div>
+  </div>
+  <div>
+    <div class="panel"><h3>Cross section σ(k)</h3><div id="lS"></div><div id="pS" class="fig-s"></div></div>
+    <div class="panel" style="margin-top:12px"><h3>Phase shift δ(k)</h3><div id="lD"></div><div id="pD" class="fig-s"></div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="panel"><h3>Potential</h3><div id="lV"></div><div id="pV" class="fig-s"></div></div>
+      <div class="panel"><h3>Wave at k</h3><div class="ctl"><div class="row"><label for="k">k</label><input id="k" type="range" min="0.05" max="2.2" step="0.005" value="0.9"><output id="ko"></output></div></div><div id="lU"></div><div id="pU" class="fig-s"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="try"><h3>Try this</h3><ul>
+  <li>Pull the resonance pair towards the real axis. The peak narrows, the phase rises faster, and σ approaches the Breit–Wigner curve. What remains different comes from the background phase of the other poles: it shifts the peak and digs a dip beside it (a Fano-like shape). Set k on the peak: the wave is strongly enhanced inside the potential, which holds the particle for a time \(\hbar/\Gamma\).</li>
+  <li>Push the pair down: the resonance smears out and stops looking like one, although the pole is still there.</li>
+  <li>In the virtual-state preset, move the pole towards k = 0 and then through it: a virtual state becomes a weakly bound state, and the low-energy cross section stays large on both sides.</li>
+  <li>Move a redundant pole: the phase changes, the bound-state spectrum does not.</li>
+</ul></div>
+<div class="prose">
+  <p>Why are redundant poles needed? A resonance pair alone lowers the core index \(\nu\) by two (chapter 3); without two redundant poles the regular solution would not vanish at the origin. Physical potentials have many redundant poles; for the deuteron channels of PRL 2011, three of the five ³S₁ poles are redundant.</p>
+</div>

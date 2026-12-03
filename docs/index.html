@@ -37,7 +37,7 @@
   <div class="hero">
     <div class="panel">
       <h3>Complex k plane</h3>
-      <p class="sub">Poles at k = iκ. Drag a pole; click to select it, then use ↑ ↓ or Delete.</p>
+      <p class="sub">Poles at k = iκ. Drag a pole; click to select it, then use ↑ ↓ or Delete. A pole stops where the potential would become singular.</p>
       <div id="kplane" role="application" aria-label="Complex k plane with draggable S-matrix poles"></div>
       <div id="klegend"></div>
       <div class="controls" style="margin-top:8px">
@@ -48,6 +48,7 @@
           <option value="core">Pure repulsive core, ν = 1</option>
           <option value="free">Free particle</option>
         </select>
+        <label style="display:inline-flex;gap:8px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="allowSing" style="width:18px;height:18px"> Allow singular potentials</label>
       </div>
       <div class="controls" style="margin-top:8px">
         <button id="addR" title="Pole in the upper half plane that is not a bound state">+ redundant pole</button>
@@ -78,6 +79,10 @@
       <div class="kctl"><label for="kslider">k</label><input id="kslider" type="range" min="0.05" max="2.2" step="0.01" value="0.6"><output id="kout"></output></div>
       <div id="waveLegend"></div>
       <div id="wave"></div>
+      <h3 style="margin-top:14px">Bound states</h3>
+      <p class="sub" id="boundNote"></p>
+      <div id="boundLegend"></div>
+      <div id="bound" style="min-height:220px"></div>
     </div>
     <div class="panel">
       <h3>What the poles fix</h3>
@@ -98,7 +103,7 @@
   <h2>Where to go next</h2>
   <div class="cards3">
     <a class="card" href="sd.html"><span class="chip">dashboard</span><h3>³S₁–³D₁ lab</h3><p>The coupled deuteron channels: phase shifts, mixing parameter, potentials against Reid93, poles and the deuteron wave function, for the PRL 2011 solution and the new fits.</p></a>
-    <a class="card" href="textbook.html"><span class="chip">in preparation</span><h3>Textbook</h3><p>Seven short chapters, from the square well to two coupled channels, each built around one interactive figure.</p></a>
+    <a class="card" href="textbook.html"><span class="chip">7 chapters</span><h3>Textbook</h3><p>From the square well to two coupled channels: S-matrix poles, Darboux transformations, phase-equivalent potentials, threshold conditions, effective-range fits and EPP mixing, each with a live figure.</p></a>
     <a class="card" href="method.html"><span class="chip">reference</span><h3>Method &amp; data</h3><p>Formulas, sign conventions, accuracy checks, the code, and the phase-shift data with the references they require.</p></a>
   </div>
 </div></section>
